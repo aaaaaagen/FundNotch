@@ -1,0 +1,16 @@
+.build/
+.backups/
+dist/
+panel-*.png
+.DS_Store
+
+# Personal portfolio data. Keep only the fictional example in Git.
+Data/holdings.json
+Data/*.private.json
+
+# Local screenshots and design-review evidence can contain account values.
+.design-audit/
+DesignQA/
+
+# Local public-export staging directory.
+public-export/

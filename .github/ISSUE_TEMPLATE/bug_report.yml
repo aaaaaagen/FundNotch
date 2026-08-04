@@ -1,0 +1,59 @@
+name: 问题报告
+description: 报告可以稳定复现的功能或界面问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请勿上传真实持仓、交易记录、支付宝截图、Cookie、令牌或其他账户信息。
+
+  - type: input
+    id: version
+    attributes:
+      label: 今日基金版本
+      placeholder: 例如 0.19.0 (76)
+    validations:
+      required: true
+
+  - type: input
+    id: macos
+    attributes:
+      label: macOS 与设备
+      placeholder: 例如 macOS 15.5，MacBook Pro 14 英寸
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请说明实际结果和预期结果。
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 观察到……
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 脱敏后的日志或截图
+      description: 可选。请先移除基金名称、金额、账户标识和本机路径。
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已确认本报告及附件不包含真实持仓、交易记录、账户凭据或其他个人信息。
+          required: true

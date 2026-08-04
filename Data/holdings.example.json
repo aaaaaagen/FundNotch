@@ -1,0 +1,14 @@
+[
+  {
+    "code": "000000",
+    "name": "示例基金 A（虚构数据）",
+    "marketValue": 10000.00,
+    "holdingProfit": 250.00
+  },
+  {
+    "code": "999999",
+    "name": "示例基金 B（虚构数据）",
+    "marketValue": 6000.00,
+    "holdingProfit": -120.00
+  }
+]
