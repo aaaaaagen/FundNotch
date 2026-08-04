@@ -1116,93 +1116,63 @@ final class PortfolioModel: ObservableObject {
     }
 
     private static func holdingsSupportURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/holdings.json")
+        try FundNotchStorage.fileURL("holdings.json")
     }
 
     private static func estimateCacheURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/estimate-cache.json")
+        try FundNotchStorage.fileURL("estimate-cache.json")
     }
 
     private static func historyURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/history.json")
+        try FundNotchStorage.fileURL("history.json")
     }
 
     private static func dailyReviewsURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/daily-reviews.json")
+        try FundNotchStorage.fileURL("daily-reviews.json")
     }
 
     private static func dailyReviewDraftsURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/daily-review-drafts.json")
+        try FundNotchStorage.fileURL("daily-review-drafts.json")
     }
 
     private static func recommendationSnapshotURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/mainline-recommendations.json")
+        try FundNotchStorage.fileURL("mainline-recommendations.json")
     }
 
     private static func recommendationHistoryURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/recommendation-history.json")
+        try FundNotchStorage.fileURL("recommendation-history.json")
     }
 
     private static func recommendationPerformanceURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/recommendation-performance.json")
+        try FundNotchStorage.fileURL("recommendation-performance.json")
     }
 
     private static func clientAlertsURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/client-alerts.json")
+        try FundNotchStorage.fileURL("client-alerts.json")
     }
 
     private static func fundImportantEventsURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/fund-important-events.json")
+        try FundNotchStorage.fileURL("fund-important-events.json")
     }
 
     private static func portfolioIntelligenceURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/portfolio-intelligence.json")
+        try FundNotchStorage.fileURL("portfolio-intelligence.json")
     }
 
     private static func portfolioBenchmarkAnalyticsURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/portfolio-benchmark-analytics.json")
+        try FundNotchStorage.fileURL("portfolio-benchmark-analytics.json")
     }
 
     private static func portfolioDisciplineStateURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/portfolio-discipline-state.json")
+        try FundNotchStorage.fileURL("portfolio-discipline-state.json")
     }
 
     private static func fundComparisonSnapshotURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/fund-comparison.json")
+        try FundNotchStorage.fileURL("fund-comparison.json")
     }
 
     private static func dailyPortfolioBriefsURL() throws -> URL {
-        try FileManager.default
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("FundNotch/daily-portfolio-briefs.json")
+        try FundNotchStorage.fileURL("daily-portfolio-briefs.json")
     }
 
     private static func loadPortfolioIntelligence() throws -> PortfolioIntelligenceSnapshot? {
@@ -3639,9 +3609,7 @@ final class EstimateCalibrationStore: @unchecked Sendable {
     }
 
     private static func storageURL() -> URL? {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("FundNotch", isDirectory: true)
-            .appendingPathComponent("estimate-calibration.json")
+        try? FundNotchStorage.fileURL("estimate-calibration.json")
     }
 }
 

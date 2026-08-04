@@ -45,14 +45,7 @@ struct FundWidgetSnapshot: Codable, Sendable {
 
 enum FundWidgetSnapshotStore {
     static func fileURL() throws -> URL {
-        try FileManager.default
-            .url(
-                for: .applicationSupportDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: true
-            )
-            .appendingPathComponent("FundNotch/widget-snapshot.json")
+        try FundNotchStorage.fileURL("widget-snapshot.json")
     }
 
     static func load() throws -> FundWidgetSnapshot? {
@@ -71,12 +64,14 @@ enum FundWidgetSnapshotStore {
             to: fileURL(),
             dateEncodingStrategy: .iso8601
         )
-        try PersistenceStore.save(
-            snapshot,
-            to: widgetExtensionFileURL(),
-            dateEncodingStrategy: .iso8601
-        )
-        WidgetCenter.shared.reloadTimelines(ofKind: "FundNotchPortfolioWidget")
+        if !FundNotchStorage.isOverridden {
+            try PersistenceStore.save(
+                snapshot,
+                to: widgetExtensionFileURL(),
+                dateEncodingStrategy: .iso8601
+            )
+            WidgetCenter.shared.reloadTimelines(ofKind: "FundNotchPortfolioWidget")
+        }
     }
 
     private static func widgetExtensionFileURL() -> URL {

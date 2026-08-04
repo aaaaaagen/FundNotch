@@ -485,13 +485,6 @@ enum FundTransactionStore {
     }
 
     private static func storageURL() throws -> URL {
-        try FileManager.default
-            .url(
-                for: .applicationSupportDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: true
-            )
-            .appendingPathComponent("FundNotch/fund-transactions.json")
+        try FundNotchStorage.fileURL("fund-transactions.json")
     }
 }

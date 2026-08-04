@@ -6,6 +6,12 @@
 
 > **开源版隐私说明**：仓库不包含作者的真实持仓、交易记录或账户截图。首次启动为空白组合，所有个人数据只保存在本机。
 
+<p align="center">
+  <img src="docs/images/fundnotch-hero.png" width="560" alt="今日基金 macOS 刘海灵动岛">
+</p>
+
+<p align="center"><sub>鼠标移到屏幕顶部中央即可展开；截图使用虚构的演示组合。</sub></p>
+
 ## 核心特色：macOS 刘海灵动岛
 
 灵动岛不是一张常驻桌面的普通卡片，而是围绕 Mac 屏幕顶部中央区域自实现的轻量交互：
@@ -19,6 +25,18 @@
 - 使用原生 AppKit 面板、SwiftUI 内容和路径遮罩动画实现，不依赖私有系统接口
 
 这里的“灵动岛”是今日基金对 macOS 刘海区域的应用级交互设计，并非 Apple 提供的 Dynamic Island API。没有刘海的显示器也可以在屏幕顶部中央使用同样的悬浮体验。
+
+## 界面预览
+
+### 完整工作台
+
+![今日基金完整工作台，使用虚构演示持仓](docs/images/dashboard.png)
+
+### 持仓穿透
+
+![今日基金持仓穿透，使用虚构演示持仓](docs/images/portfolio-lookthrough.png)
+
+以上画面中的组合名称、持仓金额和收益均为演示数据；股票行情、基金公开披露和指数数据可能来自截图时的公开市场数据。
 
 ## 已有能力
 
@@ -156,6 +174,8 @@
 使用 ad-hoc 签名，适合本机运行，不是 App Store 或 Developer ID 发布包。
 
 首次启动时组合为空。可以在应用中手工录入或通过截图导入；`Data/holdings.example.json` 仅用于说明数据格式，内容全部为虚构数据。开发时如需使用 JSON 文件，可复制为 `Data/holdings.json`，该文件已被 Git 忽略。
+
+制作演示或截图时可以设置 `FUNDNOTCH_DATA_DIRECTORY`，让持仓、提醒、历史和缓存全部写入独立目录；不要使用日常账户数据目录制作公开素材。
 
 如果看到 “SDK is not supported by the compiler”，请更新或重新安装 Command Line
 Tools，或通过 `xcode-select` 切换到与 SDK 匹配的完整 Xcode 后再构建。

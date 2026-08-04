@@ -22,6 +22,7 @@ swiftc \
   "$ROOT_DIR/Sources/FundNotch/EstimateCalibrationRules.swift" \
   "$ROOT_DIR/Sources/FundNotch/PortfolioMath.swift" \
   "$ROOT_DIR/Sources/FundNotch/ImportValueParser.swift" \
+  "$ROOT_DIR/Sources/FundNotch/FundNotchStorage.swift" \
   "$ROOT_DIR/Sources/FundNotch/PersistenceStore.swift" \
   "$ROOT_DIR/Sources/FundNotch/AlipayTransactionImport.swift" \
   "$ROOT_DIR/Sources/FundNotch/PortfolioIntelligence.swift" \
